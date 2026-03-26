@@ -1,0 +1,43 @@
+[database]
+host = "127.0.0.1"
+port = 5432
+user = "oj_admin"
+password = "your_password"
+dbname = "nexus_oj"
+pool_size = 10
+
+[rabbitmq]
+host = "127.0.0.1"
+port = 5672
+user = "guest"
+password = "guest"
+queue_name = "judge_tasks_heavy"
+exchange_name = "nexus_exchange"
+routing_key = "judge_tasks_heavy"
+prefetch_count = 2
+dead_letter_exchange_name = "nexus_judge_heavy_dlx"
+dead_letter_queue_name = "judge_tasks_heavy_dead"
+dead_letter_routing_key = "judge_tasks_heavy_dead"
+retry_exchange_name = "nexus_judge_heavy_retry"
+retry_queue_name = "judge_tasks_heavy_retry"
+retry_routing_key = "judge_tasks_heavy_retry"
+retry_base_delay_ms = 1000
+retry_max_delay_ms = 30000
+reconnect_initial_delay_ms = 1000
+reconnect_max_delay_ms = 30000
+max_retries = 3
+retryable_statuses = ["internal_error"]
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+stats_prefix = "judger:stats:"
+report_interval_sec = 5
+stats_ttl_sec = 15
+
+[judger]
+node_id = "heavy-node"
+work_dir = "../tmp/oj_heavy"
+compute_threads = 4
+io_threads = 8

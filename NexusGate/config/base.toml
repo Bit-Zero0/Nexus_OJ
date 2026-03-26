@@ -1,0 +1,53 @@
+[rabbitmq]
+host = "127.0.0.1"
+port = 5672
+user = "guest"
+password = "guest"
+queue_name = "judge_tasks"
+exchange_name = "nexus_exchange"
+routing_key = "judge_tasks"
+fast_queue_name = "judge_tasks_fast"
+normal_queue_name = "judge_tasks"
+heavy_queue_name = "judge_tasks_heavy"
+fast_routing_key = "judge_tasks_fast"
+normal_routing_key = "judge_tasks"
+heavy_routing_key = "judge_tasks_heavy"
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+stats_prefix = "judger:stats:"
+pubsub_pattern = "submission_updates:*"
+stats_scan_count = 100
+stats_stale_after_sec = 15
+
+[gate]
+host = "0.0.0.0"
+port = 8848
+threads = 4
+auth_token = "replace-me"
+enable_auth = true
+requests_per_minute = 60
+ws_message_buffer_size = 65536
+ws_max_subscriptions = 32
+ws_heartbeat_interval_sec = 30
+
+[routing]
+fast_max_mem_limit_mb = 256
+fast_max_time_limit_sec = 2
+heavy_min_mem_limit_mb = 512
+heavy_min_time_limit_sec = 5
+fallback_to_normal_when_unavailable = true
+
+[problem]
+storage_dir = "./data/problems"
+
+[postgres]
+enable = false
+host = "127.0.0.1"
+port = 5432
+user = "postgres"
+password = ""
+database = "postgres"
+schema = "nexus_oj"

@@ -1,0 +1,30 @@
+# config.toml
+[database]
+host = "127.0.0.1"
+port = 5432
+user = "oj_admin"
+password = "your_password"
+dbname = "nexus_oj"
+pool_size = 10
+
+[rabbitmq]
+host = "127.0.0.1"
+port = 5672
+user = "guest"
+password = "guest"
+queue_name = "judge_tasks"
+exchange_name = "nexus_exchange"
+prefetch_count = 4
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+stats_prefix = "judger:stats:"
+report_interval_sec = 5
+
+[judger]
+node_id = "test-node"
+work_dir = "../tmp/oj_config_test"
+compute_threads = 4  # 建议设为 CPU 核心数
+io_threads = 8       # 建议设为 2*CPU 核心数

@@ -1,0 +1,46 @@
+# Local integration config for MQ reconnect validation against the shared
+# `rabbitmq` and `my-redis` Docker containers.
+
+[database]
+host = "127.0.0.1"
+port = 5432
+user = "oj_admin"
+password = "your_password"
+dbname = "nexus_oj"
+pool_size = 10
+
+[rabbitmq]
+host = "127.0.0.1"
+port = 5672
+user = "guest"
+password = "guest"
+queue_name = "judge_tasks_reconnect_test"
+exchange_name = "nexus_exchange_reconnect_test"
+routing_key = "judge_tasks_reconnect_test"
+prefetch_count = 4
+dead_letter_exchange_name = "nexus_judge_dlx_reconnect_test"
+dead_letter_queue_name = "judge_tasks_dead_reconnect_test"
+dead_letter_routing_key = "judge_tasks_dead_reconnect_test"
+retry_exchange_name = "nexus_judge_retry_reconnect_test"
+retry_queue_name = "judge_tasks_retry_reconnect_test"
+retry_routing_key = "judge_tasks_retry_reconnect_test"
+retry_base_delay_ms = 1000
+retry_max_delay_ms = 4000
+reconnect_initial_delay_ms = 1000
+reconnect_max_delay_ms = 4000
+max_retries = 3
+retryable_statuses = ["internal_error"]
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+stats_prefix = "judger:stats:"
+report_interval_sec = 2
+stats_ttl_sec = 10
+
+[judger]
+node_id = "reconnect-test-node"
+work_dir = "../tmp/reconnect_test"
+compute_threads = 2
+io_threads = 2

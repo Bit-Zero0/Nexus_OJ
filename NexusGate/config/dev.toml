@@ -1,0 +1,5 @@
+[gate]
+auth_token = "replace-me"
+
+[redis]
+stats_stale_after_sec = 30

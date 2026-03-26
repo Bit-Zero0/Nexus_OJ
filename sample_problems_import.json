@@ -1,0 +1,253 @@
+[
+  {
+    "problem_id": "acm-two-sum-basic",
+    "title": "两数之和",
+    "description": "给定一个整数数组和目标值，输出任意一组下标使得对应元素之和等于目标值。",
+    "statement_md": "给定一个整数数组 `nums` 和整数 `target`，请输出两个下标 `i j`，满足 `nums[i] + nums[j] = target`。\n\n保证恰好存在一组答案。",
+    "input_desc_md": "第一行输入整数 `n`。\n\n第二行输入 `n` 个整数。\n\n第三行输入整数 `target`。",
+    "output_desc_md": "输出两个整数下标，空格分隔。",
+    "judge_mode": "acm",
+    "judge_method": "normal",
+    "judge_queue": "fast",
+    "languages": ["cpp", "python"],
+    "tags": ["数组", "哈希表", "入门"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 1000, "memory_limit_kb": 51200 },
+      "python": { "time_limit_ms": 2000, "memory_limit_kb": 102400 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": false,
+      "is_unordered": false,
+      "is_token_mode": true,
+      "is_float": false,
+      "float_epsilon": 0.0
+    },
+    "testcases": [
+      { "input": "4\n2 7 11 15\n9\n", "output": "0 1\n" },
+      { "input": "5\n3 2 4 8 1\n6\n", "output": "1 2\n" },
+      { "input": "2\n3 3\n6\n", "output": "0 1\n" }
+    ]
+  },
+  {
+    "problem_id": "acm-float-distance",
+    "title": "两点距离",
+    "description": "计算二维平面两点之间的欧几里得距离。",
+    "statement_md": "输入四个实数 `x1 y1 x2 y2`，输出两点之间的欧几里得距离。",
+    "input_desc_md": "输入一行，包含四个浮点数 `x1 y1 x2 y2`。",
+    "output_desc_md": "输出距离，允许误差 `1e-6`。",
+    "judge_mode": "acm",
+    "judge_method": "normal",
+    "judge_queue": "normal",
+    "languages": ["cpp", "python"],
+    "tags": ["数学", "浮点数"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 1000, "memory_limit_kb": 51200 },
+      "python": { "time_limit_ms": 2000, "memory_limit_kb": 102400 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": false,
+      "is_unordered": false,
+      "is_token_mode": true,
+      "is_float": true,
+      "float_epsilon": 1e-6
+    },
+    "testcases": [
+      { "input": "0 0 3 4\n", "output": "5.0\n" },
+      { "input": "1 2 1 2\n", "output": "0.0\n" },
+      { "input": "-1 -1 2 3\n", "output": "5.0\n" }
+    ]
+  },
+  {
+    "problem_id": "acm-set-equality",
+    "title": "集合相等",
+    "description": "判断两行整数集合是否相等，输出 Yes 或 No。",
+    "statement_md": "输入两行整数，分别表示两个集合。若两个集合包含的整数完全相同，则输出 `Yes`，否则输出 `No`。",
+    "input_desc_md": "第一行输入 `n` 和 `n` 个整数。\n\n第二行输入 `m` 和 `m` 个整数。",
+    "output_desc_md": "输出 `Yes` 或 `No`。",
+    "judge_mode": "acm",
+    "judge_method": "normal",
+    "judge_queue": "normal",
+    "languages": ["cpp", "python"],
+    "tags": ["集合", "排序"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 1000, "memory_limit_kb": 51200 },
+      "python": { "time_limit_ms": 2000, "memory_limit_kb": 102400 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": true,
+      "is_unordered": true,
+      "is_token_mode": true,
+      "is_float": false,
+      "float_epsilon": 0.0
+    },
+    "testcases": [
+      { "input": "3 1 2 3\n3 3 2 1\n", "output": "Yes\n" },
+      { "input": "3 1 2 3\n4 1 2 3 4\n", "output": "No\n" }
+    ]
+  },
+  {
+    "problem_id": "acm-any-permutation-spj",
+    "title": "任意合法排列",
+    "description": "输出 1 到 n 的任意一个排列。",
+    "statement_md": "给定整数 `n`，请输出一个长度为 `n` 的排列，包含 `1..n` 且每个数恰好出现一次。\n\n本题使用 SPJ。",
+    "input_desc_md": "输入一个整数 `n`。",
+    "output_desc_md": "输出 `n` 个整数，表示任意合法排列。",
+    "judge_mode": "acm",
+    "judge_method": "spj",
+    "judge_queue": "heavy",
+    "languages": ["cpp", "python"],
+    "tags": ["SPJ", "构造"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 2000, "memory_limit_kb": 65536 },
+      "python": { "time_limit_ms": 4000, "memory_limit_kb": 131072 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": false,
+      "is_unordered": false,
+      "is_token_mode": true,
+      "is_float": false,
+      "float_epsilon": 0.0
+    },
+    "spj_language": "cpp",
+    "spj_source_code": "#include <fstream>\n#include <set>\n#include <vector>\nusing namespace std;\n\nint main(int argc, char** argv) {\n  if (argc != 4) return 2;\n  ifstream in(argv[1]);\n  ifstream user_out(argv[2]);\n  ifstream ans(argv[3]);\n  int n = 0;\n  in >> n;\n  vector<int> values;\n  int x = 0;\n  while (user_out >> x) values.push_back(x);\n  if ((int)values.size() != n) return 1;\n  set<int> seen(values.begin(), values.end());\n  if ((int)seen.size() != n) return 1;\n  for (int i = 1; i <= n; ++i) {\n    if (!seen.count(i)) return 1;\n  }\n  return 0;\n}\n",
+    "testcases": [
+      { "input": "3\n", "output": "1 2 3\n" },
+      { "input": "5\n", "output": "1 2 3 4 5\n" }
+    ]
+  },
+  {
+    "problem_id": "functional-find-max",
+    "title": "数组最大值",
+    "description": "实现函数，返回整数数组中的最大值。",
+    "statement_md": "实现函数 `find_max(nums)`，返回数组中的最大元素。",
+    "judge_mode": "functional",
+    "judge_method": "normal",
+    "judge_queue": "normal",
+    "languages": ["cpp", "python"],
+    "tags": ["数组", "函数式"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 1000, "memory_limit_kb": 51200 },
+      "python": { "time_limit_ms": 2000, "memory_limit_kb": 102400 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": false,
+      "is_unordered": false,
+      "is_token_mode": true,
+      "is_float": false,
+      "float_epsilon": 0.0
+    },
+    "function_details_json": {
+      "function_name": "find_max",
+      "return_type": "int",
+      "params": [
+        { "name": "nums", "type": "vector<int>" }
+      ]
+    },
+    "testcases": [
+      { "input": "[1,5,3]\n", "output": "5\n" },
+      { "input": "[-7,-2,-9]\n", "output": "-2\n" }
+    ]
+  },
+  {
+    "problem_id": "functional-is-palindrome",
+    "title": "回文字符串判断",
+    "description": "实现函数，判断一个字符串是否为回文串。",
+    "statement_md": "实现函数 `is_palindrome(s)`，若字符串是回文串返回 `true`，否则返回 `false`。",
+    "judge_mode": "functional",
+    "judge_method": "normal",
+    "judge_queue": "fast",
+    "languages": ["cpp", "python"],
+    "tags": ["字符串", "双指针", "函数式"],
+    "resource_limits": {
+      "cpp": { "time_limit_ms": 1000, "memory_limit_kb": 51200 },
+      "python": { "time_limit_ms": 2000, "memory_limit_kb": 102400 }
+    },
+    "judge_config": {
+      "ignore_whitespace": true,
+      "ignore_case": false,
+      "is_unordered": false,
+      "is_token_mode": true,
+      "is_float": false,
+      "float_epsilon": 0.0
+    },
+    "function_details_json": {
+      "function_name": "is_palindrome",
+      "return_type": "bool",
+      "params": [
+        { "name": "s", "type": "string" }
+      ]
+    },
+    "testcases": [
+      { "input": "\"level\"\n", "output": "true\n" },
+      { "input": "\"nexus\"\n", "output": "false\n" }
+    ]
+  },
+  {
+    "problem_id": "easy-tcp-three-way",
+    "title": "TCP 三次握手判断题",
+    "description": "TCP 建立连接时是否需要三次握手？",
+    "statement_md": "请判断：TCP 建立连接时是否需要三次握手？",
+    "judge_mode": "easy",
+    "tags": ["网络", "判断题"],
+    "easy_judger": {
+      "question_type": "true_false",
+      "standard_answer": "TRUE",
+      "metadata": {
+        "full_score": 1
+      }
+    }
+  },
+  {
+    "problem_id": "easy-http-method",
+    "title": "HTTP 请求方法",
+    "description": "下面哪个 HTTP 方法通常用于查询资源？",
+    "statement_md": "下面哪个 HTTP 方法通常用于查询资源？",
+    "judge_mode": "easy",
+    "tags": ["网络", "单选题"],
+    "easy_judger": {
+      "question_type": "single_choice",
+      "standard_answer": "A",
+      "metadata": {
+        "options": ["A", "B", "C", "D"],
+        "option_descriptions": {
+          "A": "GET",
+          "B": "POST",
+          "C": "PUT",
+          "D": "DELETE"
+        },
+        "full_score": 2
+      }
+    }
+  },
+  {
+    "problem_id": "easy-graph-traversal",
+    "title": "图遍历算法多选",
+    "description": "以下哪些算法可用于图遍历？",
+    "statement_md": "以下哪些算法可用于图遍历？可多选。",
+    "judge_mode": "easy",
+    "tags": ["图论", "多选题"],
+    "easy_judger": {
+      "question_type": "multiple_choice",
+      "standard_answer": "AB",
+      "metadata": {
+        "options": ["A", "B", "C", "D", "E"],
+        "option_descriptions": {
+          "A": "BFS",
+          "B": "DFS",
+          "C": "KMP",
+          "D": "并查集",
+          "E": "拓扑排序"
+        },
+        "min_selections": 1,
+        "max_selections": 3,
+        "allow_partial_credit": true,
+        "full_score": 4
+      }
+    }
+  }
+]

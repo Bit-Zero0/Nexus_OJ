@@ -1,0 +1,8 @@
+[gate]
+port = 18848
+threads = 1
+enable_auth = false
+
+[redis]
+stats_scan_count = 20
+stats_stale_after_sec = 5

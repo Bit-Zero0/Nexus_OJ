@@ -1,0 +1,8 @@
+[gate]
+enable_auth = true
+requests_per_minute = 120
+ws_max_subscriptions = 64
+
+[redis]
+stats_scan_count = 500
+stats_stale_after_sec = 10
